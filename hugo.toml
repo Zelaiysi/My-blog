@@ -1,4 +1,4 @@
-baseURL = "https://example.com/"
+﻿baseURL = "https://blog.zelaiysi.com/"
 locale = "zh-CN"
 defaultContentLanguage = "zh-cn"
 title = "我的博客"
@@ -9,8 +9,8 @@ copyright = ""
 
 [params]
   description = "记录技术笔记与日常思考，按时间归档。"
-  author = "你的名字"
-  # 首页副标题，可留空
+  author = "泽莱斯"
+  # 
   tagline = "写下来，才算真正想过。"
 
 [[menus.main]]
