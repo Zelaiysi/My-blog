@@ -1,4 +1,4 @@
-# 博客技术文档
+﻿# 博客技术文档
 
 > 项目：`D:\personal-blog` · 站点：<https://blog.zelaiysi.com/>
 > Hugo v0.171.1（Windows amd64，非 extended）· 纯静态 · 零运行时依赖
@@ -166,7 +166,7 @@ enableRobotsTXT = true
 | `title` | 站点名，出现在浏览器标题、页头、RSS | 换站点名只改这里 |
 | `enableRobotsTXT` | 生成 `robots.txt` | 静态站建议保持开启 |
 
-> 提示：`hugo.toml` 目前第一行带 UTF-8 BOM（可能是编辑器保存时加的）。Hugo 0.171 能正常解析（已验证构建通过），但若以后换工具链报 "invalid character at line 1"，用编辑器另存为「UTF-8 无 BOM」即可。
+> 提示：所有文本文件统一保存为 **UTF-8 无 BOM**。Hugo 0.171 能容忍 `hugo.toml` 的 BOM，但旧版本（如 Cloudflare 构建镜像默认的 0.147）会直接报 `toml: invalid character at start of key: ï` 构建失败。项目文件已全部去掉 BOM；用 VS Code 编辑时注意右下角编码显示，不要保存成「UTF-8 with BOM」。
 
 ### 4.2 站点参数
 
