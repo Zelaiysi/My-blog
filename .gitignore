@@ -3,6 +3,9 @@ public/
 resources/_gen/
 .hugo_build.lock
 
+# 本地 Hugo 可执行文件（体积大，不提交）
+.tools/
+
 # 系统与编辑器
 .DS_Store
 Thumbs.db
