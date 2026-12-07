@@ -1,4 +1,5 @@
-# 构建产物
+﻿# 依赖与构建产物
+node_modules/
 public/
 resources/_gen/
 .hugo_build.lock
