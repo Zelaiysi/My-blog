@@ -1,4 +1,4 @@
-﻿# 部署到 EdgeOne Pages 完整步骤
+﻿# 部署完整步骤（EdgeOne Pages / Cloudflare Pages）
 
 > 适用项目：`D:\personal-blog`（Hugo 静态站）
 > 目标地址：`https://blog.zelaiysi.com/`
