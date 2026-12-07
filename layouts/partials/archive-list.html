@@ -1,0 +1,23 @@
+{{- $pages := . -}}
+{{- if $pages -}}
+  {{- range $pages.GroupByDate "2006" }}
+  <section class="year-group">
+    <h2 class="year-title">{{ .Key }}</h2>
+    <ul class="post-list">
+      {{- range .Pages }}
+      <li class="post-item">
+        <time class="post-date" datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "01-02" }}</time>
+        <a class="post-link" href="{{ .RelPermalink }}">{{ .Title }}</a>
+        {{- with .Params.tags }}
+        <span class="post-tags">
+          {{- range . }}<a href="{{ "tags/" | relURL }}{{ . | urlize }}/">#{{ . }}</a>{{ end -}}
+        </span>
+        {{- end }}
+      </li>
+      {{- end }}
+    </ul>
+  </section>
+  {{- end }}
+{{- else -}}
+  <p class="empty">还没有文章。执行 <code>hugo new content posts/first-post.md</code> 开始写作。</p>
+{{- end -}}

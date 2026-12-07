@@ -1,0 +1,51 @@
+baseURL = "https://example.com/"
+locale = "zh-CN"
+defaultContentLanguage = "zh-cn"
+title = "我的博客"
+enableRobotsTXT = true
+copyright = ""
+
+# 主题为本站自带的最小布局（layouts/），不依赖任何外部主题或 Node 工具链。
+
+[params]
+  description = "记录技术笔记与日常思考，按时间归档。"
+  author = "你的名字"
+  # 首页副标题，可留空
+  tagline = "写下来，才算真正想过。"
+
+[[menus.main]]
+    name = "首页"
+    url = "/"
+    weight = 1
+  [[menus.main]]
+    name = "归档"
+    url = "/posts/"
+    weight = 2
+  [[menus.main]]
+    name = "标签"
+    url = "/tags/"
+    weight = 3
+  [[menus.main]]
+    name = "关于"
+    url = "/about/"
+    weight = 4
+
+# 只保留 tags 分类，避免生成空的 categories 页面
+[taxonomies]
+  tag = "tags"
+
+[markup]
+  [markup.goldmark]
+    [markup.goldmark.renderer]
+      # 允许在 Markdown 里直接写 HTML（嵌入视频、细节折叠等）
+      unsafe = true
+  [markup.tableOfContents]
+    startLevel = 2
+    endLevel = 3
+  [markup.highlight]
+    # 用 class 而不是内联样式，配色由 static/css/chroma-*.css 控制，可跟随系统深浅色
+    noClasses = false
+
+[outputs]
+  home = ["HTML", "RSS"]
+  section = ["HTML", "RSS"]

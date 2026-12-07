@@ -1,0 +1,12 @@
+{{ define "main" }}
+<section class="intro">
+  <h1>{{ .Title }}</h1>
+  {{ with site.Params.tagline }}<p class="tagline">{{ . }}</p>{{ end }}
+  <div class="intro-text">{{ .Content }}</div>
+</section>
+
+<section class="archive">
+  <h2 class="section-title">全部文章 <span class="count-label">{{ len (where site.RegularPages "Section" "posts") }} 篇</span></h2>
+  {{ partial "archive-list.html" (where site.RegularPages "Section" "posts") }}
+</section>
+{{ end }}
