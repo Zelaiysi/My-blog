@@ -1,4 +1,4 @@
-# 我的博客
+﻿# 我的博客
 
 一个零成本、纯静态的个人博客：Markdown 写文章，Hugo 构建，静态平台托管。没有数据库、没有后台、没有服务器要维护。
 
@@ -181,6 +181,8 @@ git config --global http.https://github.com.proxy http://127.0.0.1:7890
 构建产物是纯静态文件，国内读者优先选带国内节点的免费平台。
 
 ### 方案 A：腾讯云 EdgeOne Pages（推荐，国内访问快）
+
+> 从零开始的完整步骤（含 GitHub 推送、备案、域名绑定、上线检查、排错）：[DEPLOY.md](DEPLOY.md)
 
 1. 把仓库推到 GitHub 或 Gitee（见上一节）；
 2. 打开 [EdgeOne Pages 控制台](https://edgeone.ai/products/pages)，导入仓库；
