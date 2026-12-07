@@ -33,6 +33,8 @@ cd D:\personal-blog
 
 ### 3. 换电脑时安装 Hugo
 
+> 完整迁移步骤（克隆仓库、重装 Hugo、配置 SSH、迁移验收）：见 [DEPLOY.md](DEPLOY.md) 第 11 节。
+
 本目录 `.tools\hugo-bin\hugo.exe` 是随项目一起搬来的 Hugo v0.171.1（不在 Git 仓库里）。换电脑时任选一种：
 
 ```powershell

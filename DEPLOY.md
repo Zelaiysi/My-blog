@@ -2,7 +2,8 @@
 
 > 适用项目：`D:\personal-blog`（Hugo 静态站）
 > 目标地址：`https://blog.zelaiysi.com/`
-> 最终链路：本地目录 → GitHub 仓库 → EdgeOne Pages 构建 → CDN → 你的域名
+> 最终链路：本地目录 → GitHub 仓库 → 托管平台构建 → CDN → 你的域名
+> 托管平台二选一：EdgeOne Pages（第 2–4 节）或 Cloudflare Pages（第 10 节，免备案）
 
 本文按顺序执行即可，每一步都给了验证方法。遇到问题先看第 7 节「排错」。
 
@@ -335,6 +336,160 @@ push 后 EdgeOne 会自动拉取、构建、发布，通常 1–3 分钟上线�
 - 免费/付费套餐：<https://edgeone.ai/zh/pricing>
 
 ---
+
+---
+
+## 10. 备选平台：Cloudflare Pages（免备案）
+
+> 适用场景：不想备案、想多一个免费托管；与 EdgeOne 可随时切换，代码一行不用改。
+> 官方文档：[Hugo 指南](https://developers.cloudflare.com/pages/framework-guides/deploy-a-hugo-site/) · [自定义域名](https://developers.cloudflare.com/pages/configuration/custom-domains/)
+
+### 10.1 和 EdgeOne 的差异
+
+| 项 | Cloudflare Pages | EdgeOne Pages（全球区域） |
+| --- | --- | --- |
+| 备案 | 不需要 | 不需要 |
+| 国内速度 | 一般（无大陆节点） | 一般 |
+| 免费额度 | 500 次构建/月，静态带宽不限 | 有免费套餐，以官网为准 |
+| 私有仓库 | 支持 | 支持（需授权） |
+| 域名 DNS | 可留在原解析商，加 CNAME 即可 | 同上 |
+
+### 10.2 接入步骤
+
+1. 打开 <https://dash.cloudflare.com> 注册/登录（免费版不需要绑卡）；
+2. 左侧 **Workers & Pages** → **Create application**；若出现新引导页，点底部的 **Continue to Pages**（别误入 Workers Static Assets）；
+3. 选 **Import an existing Git repository** → **Connect GitHub**；
+4. GitHub 授权时**只勾选 `My-blog` 这个仓库**（私有仓库必须授权）→ Install；
+5. 选中 `Zelaiysi/My-blog` → **Begin setup**；
+6. 填写构建配置（见 10.3）→ **Save and Deploy**；
+7. 等 1–2 分钟，拿到 `https://my-blog.pages.dev`，先按 2.6 的清单验收；
+8. 绑定正式域名（见 10.4）。
+
+### 10.3 构建配置
+
+| 配置项 | 填写值 |
+| --- | --- |
+| Project name | `my-blog`（决定 `*.pages.dev` 前缀） |
+| Production branch | `main` |
+| Framework preset | Hugo（可选） |
+| Build command | `hugo --minify` |
+| Build output directory | `public` |
+| Root directory | 留空 |
+
+环境变量（**Settings → Variables and Secrets**）：
+
+```text
+HUGO_VERSION = 0.171.1
+```
+
+- Cloudflare 构建镜像自带 Hugo，但默认版本可能较旧，指定 0.171.1 与本地一致，避免模板/配置差异导致构建失败；
+- **不要**按官方示例改成 `hugo -b $CF_PAGES_URL`：你的 `baseURL` 已固定为 `https://blog.zelaiysi.com/`，加 `-b` 会让 canonical/RSS/sitemap 指向 `*.pages.dev` 预览地址。
+
+### 10.4 绑定域名 `blog.zelaiysi.com`
+
+1. 项目 → **Custom domains** → **Set up a custom domain** → 输入 `blog.zelaiysi.com`；
+2. 若域名 DNS 已托管在 Cloudflare：会自动创建 CNAME，确认即可；
+3. 若 DNS 在阿里云/腾讯云等：到解析控制台加记录：
+
+   ```text
+   主机记录  类型    记录值
+   blog      CNAME   my-blog.pages.dev
+   ```
+
+4. 等待状态从 `Initializing` 变为 `Active`，证书自动签发；
+5. 域名在 Cloudflare 托管时，到 **SSL/TLS → Edge Certificates** 打开 **Always Use HTTPS**。
+
+> 不需要把整个域名的 NS 迁到 Cloudflare，只加一条 CNAME 即可。
+
+### 10.5 日常与回滚
+
+- `git push` 到 `main` → 自动构建部署，1–2 分钟上线；
+- 其他分支/PR 会生成预览部署；
+- 回滚：**Deployments** → 选历史成功版本 → **Rollback to this deployment**；
+- 免费额度：500 次构建/月、单次部署最多 2 万个文件，静态请求与带宽不计量。
+
+### 10.6 排错
+
+| 现象 | 原因 | 处理 |
+| --- | --- | --- |
+| `hugo: not found` / 版本报错 | 未指定 Hugo 版本 | 加 `HUGO_VERSION=0.171.1`，重试部署 |
+| 构建成功但访问 404 | 输出目录填错 | Build output directory 改为 `public` |
+| 页面没样式 | baseURL 写错 | 确认 `hugo.toml` 的 `baseURL` 以 `/` 结尾 |
+| 域名一直 `Initializing` | CNAME 未生效/记录值错 | `nslookup blog.zelaiysi.com` 检查是否指向 `my-blog.pages.dev` |
+| 私有仓库选不到 | GitHub App 未授权该仓库 | GitHub → Settings → Applications → Cloudflare Pages → 加上 `My-blog` |
+| push 后没构建 | 推的不是 `main` | 确认分支，或改 Production branch |
+
+---
+
+## 11. 换电脑迁移清单
+
+> 一句话结论：新电脑只需要三样东西——**仓库代码（git clone）、Hugo 可执行文件、GitHub 认证（SSH 私钥或 token）**。文章在 `content/` 里跟着仓库走，域名和托管都在云端，都不用搬。
+
+### 11.1 推荐方式：从 GitHub 重新克隆
+
+```bat
+:: 1) 新电脑装 Git（如果还没有）
+winget install --id Git.Git -e
+
+:: 2) 生成 SSH 密钥（每台设备单独一把，不要共用）
+ssh-keygen -t ed25519 -C "你的邮箱"
+type %USERPROFILE%\.ssh\id_ed25519.pub
+```
+
+把公钥贴到 GitHub → Settings → SSH and GPG keys → New SSH key。
+
+```bat
+:: 3) 克隆仓库（注意：仓库里不含 public/ 和 .tools/）
+git clone git@github.com:Zelaiysi/My-blog.git D:\personal-blog
+cd /d D:\personal-blog
+
+:: 4) 装 Hugo（二选一）
+winget install --id Hugo.Hugo -e
+:: 或到 https://github.com/gohugoio/hugo/releases 下载 hugo_0.171.1_windows-amd64.zip，
+::   解压出 hugo.exe，放到 D:\personal-blog\.tools\hugo-bin\hugo.exe
+```
+
+```bat
+:: 5) 验证
+git status
+hugo version
+preview.cmd
+build.cmd
+```
+
+`preview.cmd` / `build.cmd` 会优先用 PATH 里的 Hugo，找不到再用 `.tools\hugo-bin\hugo.exe`，两种装法都能跑。
+
+### 11.2 不需要搬的东西
+
+| 项 | 原因 |
+| --- | --- |
+| `public/` | 构建产物，`build.cmd` 重新生成 |
+| `.tools/`（Hugo 60MB） | 已在 `.gitignore`，新电脑重新装即可 |
+| 域名 / DNS / 托管配置 | 都在云端，和电脑无关 |
+| GitHub 仓库设置 | 云端 |
+
+### 11.3 如果旧电脑已经不能联网：直接拷贝目录
+
+1. 用 U 盘/移动硬盘复制整个 `D:\personal-blog`，**注意 `.git` 是隐藏目录，必须一起复制**（否则历史记录全丢）；
+2. 新电脑上仍然要重新装 Hugo 到 `.tools\hugo-bin\`（见 11.1 第 4 步）；
+3. 仍然建议在 GitHub 上给新电脑单独配一把 SSH key（不要把旧电脑的 `.ssh` 拷过去共用）；
+4. 拷贝后执行 `git status` 确认仓库正常，再 `build.cmd` 验证。
+
+### 11.4 迁移后验收清单
+
+- [ ] `git status` 干净，`git log` 能看到历史提交
+- [ ] `git remote -v` 指向 `git@github.com:Zelaiysi/My-blog.git`
+- [ ] `hugo version` 输出 v0.171.1（或相近版本）
+- [ ] `preview.cmd` 能打开 <http://localhost:1313>
+- [ ] `build.cmd` 成功，`public\` 生成
+- [ ] 改一篇文章 → commit → push，GitHub 有记录，托管平台自动构建成功
+
+### 11.5 旧电脑善后
+
+- GitHub → Settings → SSH and GPG keys，删除旧电脑对应的那把 key（尤其电脑要卖/送人时）；
+- 清掉本地 Git 凭据（Windows 凭据管理器里与 github.com 相关的条目）；
+- 旧磁盘处置前确认 `.ssh` 目录已删除。
+
 
 ## 附：命令速查
 
