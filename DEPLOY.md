@@ -1,7 +1,7 @@
 # 部署完整步骤（EdgeOne Pages / Cloudflare Pages）
 
 > 适用项目：`D:\personal-blog`（Hugo 静态站）
-> 目标地址：`https://blog.zelaiysi.cn/`
+> 目标地址：`https://blog.zelaiysi.com/`
 > 最终链路：本地目录 → GitHub 仓库 → 托管平台构建 → CDN → 你的域名
 > 托管平台二选一：EdgeOne Pages（第 2–4 节）或 Cloudflare Pages（第 10 节，免备案）
 
@@ -15,16 +15,16 @@
 | --- | --- |
 | GitHub 账号 | 没有就注册，邮箱验证一下 |
 | 腾讯云 / EdgeOne 账号 | 需要**实名认证**（个人身份证），否则无法创建项目和备案 |
-| 域名 `zelaiysi.cn` | 已购买并完成**域名实名认证**（国内注册商 5 天内必须实名） |
+| 域名 `zelaiysi.com` | 已购买并完成**域名实名认证**（国内注册商 5 天内必须实名） |
 | 本地项目 | `D:\personal-blog`，Hugo 在 `.tools\hugo-bin\hugo.exe` |
-| 站点地址 | 已写入 `hugo.toml`：`baseURL = "https://blog.zelaiysi.cn/"` |
+| 站点地址 | 已写入 `hugo.toml`：`baseURL = "https://blog.zelaiysi.com/"` |
 
 两个决策先定下来，后面步骤会分叉：
 
 - **加速区域**：选「中国大陆」→ 访问快，但自定义域名**必须 ICP 备案**；选「全球（不含中国大陆）」→ 自定义域名免备案，但大陆节点不生效、速度一般。
 
 **不打算备案？** 创建项目时直接选「全球（不含中国大陆）」，然后跳过第 3 节、直接做第 4 节绑定域名（不需要填备案号），详见 3.0。
-- **主域名**：本文以子域名 `blog.zelaiysi.cn` 为主；裸域 `zelaiysi.cn` 建议做 301 跳转到 `blog.`，不要两份内容并存。
+- **主域名**：本文以子域名 `blog.zelaiysi.com` 为主；裸域 `zelaiysi.com` 建议做 301 跳转到 `blog.`，不要两份内容并存。
 
 ---
 
@@ -158,11 +158,11 @@ git push -u origin main
 - [ ] 点进任意文章，CSS 样式正常、代码块有高亮、目录能跳转
 - [ ] `/tags/` 标签页可访问，点标签能看到文章
 - [ ] `/index.xml` 能打开（RSS）
-- [ ] `/sitemap.xml` 能打开，里面的地址是 `https://blog.zelaiysi.cn/...`
+- [ ] `/sitemap.xml` 能打开，里面的地址是 `https://blog.zelaiysi.com/...`
 - [ ] 随便输一个不存在的地址，显示 404 页面
 - [ ] 手机浏览器打开，排版不挤
 
-> 注意：默认域名下页面里的 canonical 指向 `blog.zelaiysi.cn`，这是预期现象，绑定正式域名后即一致。
+> 注意：默认域名下页面里的 canonical 指向 `blog.zelaiysi.com`，这是预期现象，绑定正式域名后即一致。
 
 ---
 
@@ -182,7 +182,7 @@ git push -u origin main
 
 ### 3.1 前提条件
 
-- 域名 `zelaiysi.cn` 在**国内注册商**（阿里云 / 腾讯云等）购买，并完成**域名实名认证**；国外注册商买的域名需先转入国内注册商才能备案；
+- 域名 `zelaiysi.com` 在**国内注册商**（阿里云 / 腾讯云等）购买，并完成**域名实名认证**；国外注册商买的域名需先转入国内注册商才能备案；
 - 你有腾讯云账号并完成个人实名；
 - 网站内容合规：个人博客不能涉及经营性内容。
 
@@ -192,7 +192,7 @@ git push -u origin main
 2. 选「首次备案」→ 填写主体信息（身份证、手机号、应急联系方式）；
 3. 填写网站信息：
    - 网站名称建议写「XX 的博客」，不要写公司/品牌类敏感词；
-   - 域名填 `zelaiysi.cn`（备案是按域名，子域名 `blog.` 不用单独备案）；
+   - 域名填 `zelaiysi.com`（备案是按域名，子域名 `blog.` 不用单独备案）；
    - 服务内容选「博客 / 个人网站」；
 4. 按提示做**人脸核验 / 幕布拍照**，提交初审；
 5. 初审通过后由腾讯云提交管局，管局审核期间**可能电话核验**，保持手机畅通；
@@ -216,18 +216,18 @@ git push -u origin main
 
 ---
 
-## 4. 阶段四：绑定自定义域名 `blog.zelaiysi.cn`
+## 4. 阶段四：绑定自定义域名 `blog.zelaiysi.com`
 
 ### 4.1 在 EdgeOne 添加域名
 
 1. 进入项目 → **域名管理** → **自定义域名** → 添加域名；
-2. 填写 `blog.zelaiysi.cn`；
+2. 填写 `blog.zelaiysi.com`；
 3. 若项目加速区域是「中国大陆」，此时要求填写**备案号**；选「全球（不含中国大陆）」则不需要备案号，直接下一步；
 4. 保存后平台会显示一条 **CNAME 目标地址**（如 `xxx.edgeone.app` 或类似），复制它。
 
 ### 4.2 到 DNS 控制台加解析
 
-到 `zelaiysi.cn` 的域名解析控制台（阿里云/腾讯云/DNSPod/Cloudflare 等）添加：
+到 `zelaiysi.com` 的域名解析控制台（阿里云/腾讯云/DNSPod/Cloudflare 等）添加：
 
 | 主机记录 | 类型 | 记录值 | TTL |
 | --- | --- | --- | --- |
@@ -237,13 +237,13 @@ git push -u origin main
 
 - **用 Cloudflare 管 DNS**：这条记录要设为 **DNS only（灰云）**，橙云会改写 CNAME、和平台证书校验冲突；
 - 不要同时给 `blog` 配 A 记录，会和 CNAME 冲突；
-- 主域名 `zelaiysi.cn` 如需跳转，用平台或 DNS 的 301 规则跳到 `https://blog.zelaiysi.cn/`，不要配置成另一份站点。
+- 主域名 `zelaiysi.com` 如需跳转，用平台或 DNS 的 301 规则跳到 `https://blog.zelaiysi.com/`，不要配置成另一份站点。
 
 ### 4.3 验证解析生效
 
 ```powershell
-nslookup blog.zelaiysi.cn
-Resolve-DnsName blog.zelaiysi.cn
+nslookup blog.zelaiysi.com
+Resolve-DnsName blog.zelaiysi.com
 ```
 
 - 能返回 CNAME 目标地址即解析生效；
@@ -252,16 +252,16 @@ Resolve-DnsName blog.zelaiysi.cn
 
 ### 4.4 配置 HTTPS
 
-1. 域名管理里为 `blog.zelaiysi.cn` **申请免费证书**（或使用 SSL 托管证书），等待签发（几分钟到几小时）；
+1. 域名管理里为 `blog.zelaiysi.com` **申请免费证书**（或使用 SSL 托管证书），等待签发（几分钟到几小时）；
 2. 证书生效后，开启 **强制 HTTPS**（HTTP 自动 301 到 HTTPS）；
-3. 浏览器访问 `https://blog.zelaiysi.cn/`，地址栏显示锁形图标即成功。
+3. 浏览器访问 `https://blog.zelaiysi.com/`，地址栏显示锁形图标即成功。
 
 ### 4.5 上线后最终检查
 
-- [ ] `https://blog.zelaiysi.cn/` 打开正常，无证书警告
+- [ ] `https://blog.zelaiysi.com/` 打开正常，无证书警告
 - [ ] 页面内链接、CSS、favicon 都正常加载
-- [ ] `https://blog.zelaiysi.cn/index.xml` 里文章链接都是新域名
-- [ ] `https://blog.zelaiysi.cn/sitemap.xml` 里全是新域名
+- [ ] `https://blog.zelaiysi.com/index.xml` 里文章链接都是新域名
+- [ ] `https://blog.zelaiysi.com/sitemap.xml` 里全是新域名
 - [ ] 手机 4G/5G 网络下访问也正常
 - [ ] 底部备案号（如已备案）显示并链接到工信部
 
@@ -323,7 +323,7 @@ push 后 EdgeOne 会自动拉取、构建、发布，通常 1–3 分钟上线�
 ## 8. 成本与限制
 
 - 托管：EdgeOne Pages 免费版有额度限制（构建次数、流量、自定义域名数量等），以[官网定价页](https://edgeone.ai/zh/pricing)当前政策为准；
-- 域名：`zelaiysi.cn` 每年续费约 30–90 元；
+- 域名：`zelaiysi.com` 每年续费约 30–90 元；
 - 备案：免费；
 - 证书：平台免费证书；
 - 超出免费额度会提示升级，个人博客正常写作量一般用不完。
@@ -383,11 +383,11 @@ HUGO_VERSION = 0.171.1
 ```
 
 - Cloudflare 构建镜像自带 Hugo，但默认版本可能较旧，指定 0.171.1 与本地一致，避免模板/配置差异导致构建失败；
-- **不要**按官方示例改成 `hugo -b $CF_PAGES_URL`：你的 `baseURL` 已固定为 `https://blog.zelaiysi.cn/`，加 `-b` 会让 canonical/RSS/sitemap 指向 `*.pages.dev` 预览地址。
+- **不要**按官方示例改成 `hugo -b $CF_PAGES_URL`：你的 `baseURL` 已固定为 `https://blog.zelaiysi.com/`，加 `-b` 会让 canonical/RSS/sitemap 指向 `*.pages.dev` 预览地址。
 
-### 10.4 绑定域名 `blog.zelaiysi.cn`
+### 10.4 绑定域名 `blog.zelaiysi.com`
 
-1. 项目 → **Custom domains** → **Set up a custom domain** → 输入 `blog.zelaiysi.cn`；
+1. 项目 → **Custom domains** → **Set up a custom domain** → 输入 `blog.zelaiysi.com`；
 2. 若域名 DNS 已托管在 Cloudflare：会自动创建 CNAME，确认即可；
 3. 若 DNS 在阿里云/腾讯云等：到解析控制台加记录：
 
@@ -415,7 +415,7 @@ HUGO_VERSION = 0.171.1
 | `hugo: not found` / 版本报错 | 未指定 Hugo 版本 | 加 `HUGO_VERSION=0.171.1`，重试部署 |
 | 构建成功但访问 404 | 输出目录填错 | Build output directory 改为 `public` |
 | 页面没样式 | baseURL 写错 | 确认 `hugo.toml` 的 `baseURL` 以 `/` 结尾 |
-| 域名一直 `Initializing` | CNAME 未生效/记录值错 | `nslookup blog.zelaiysi.cn` 检查是否指向 `my-blog.pages.dev` |
+| 域名一直 `Initializing` | CNAME 未生效/记录值错 | `nslookup blog.zelaiysi.com` 检查是否指向 `my-blog.pages.dev` |
 | 私有仓库选不到 | GitHub App 未授权该仓库 | GitHub → Settings → Applications → Cloudflare Pages → 加上 `My-blog` |
 | push 后没构建 | 推的不是 `main` | 确认分支，或改 Production branch |
 
@@ -515,5 +515,5 @@ git status
 git log --oneline
 
 # 域名解析检查
-nslookup blog.zelaiysi.cn
+nslookup blog.zelaiysi.com
 ```

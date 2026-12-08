@@ -1,6 +1,6 @@
 # 博客技术文档
 
-> 项目：`D:\personal-blog` · 站点：<https://blog.zelaiysi.cn/>
+> 项目：`D:\personal-blog` · 站点：<https://blog.zelaiysi.com/>
 > Hugo v0.171.1（Windows amd64，非 extended）· 纯静态 · 零运行时依赖
 > 文档版本：2026-12-07 · 对应仓库提交 `0c867e5` 之后
 
@@ -68,7 +68,7 @@ Hugo 的职责是**模板 + 内容 → 静态 HTML**，运行时没有任何服�
 读者浏览器
    │ HTTPS
    ▼
-DNS: blog.zelaiysi.cn ──CNAME──> EdgeOne Pages 分配的加速域名
+DNS: blog.zelaiysi.com ──CNAME──> EdgeOne Pages 分配的加速域名
    │
    ▼
 EdgeOne 边缘节点（CDN 缓存）──> 静态文件
@@ -151,7 +151,7 @@ TOML 格式，逐段说明（当前实际内容）：
 ### 4.1 站点基础
 
 ```toml
-baseURL = "https://blog.zelaiysi.cn/"
+baseURL = "https://blog.zelaiysi.com/"
 locale = "zh-CN"
 defaultContentLanguage = "zh-cn"
 title = "我的博客"
@@ -429,10 +429,10 @@ baseof.html
 
 ```powershell
 # 检查 canonical 是否是正式域名
-(Invoke-WebRequest https://blog.zelaiysi.cn/ -UseBasicParsing).Content -match 'rel="canonical" href="https://blog.zelaiysi.cn/"'
+(Invoke-WebRequest https://blog.zelaiysi.com/ -UseBasicParsing).Content -match 'rel="canonical" href="https://blog.zelaiysi.com/"'
 
 # 检查 sitemap 中是否残留 example.com
-(Invoke-WebRequest https://blog.zelaiysi.cn/sitemap.xml -UseBasicParsing).Content -match 'example\.com'
+(Invoke-WebRequest https://blog.zelaiysi.com/sitemap.xml -UseBasicParsing).Content -match 'example\.com'
 ```
 
 `baseURL` 未正确设置时的典型症状：RSS 阅读器里的文章链接跳去 `example.com`、搜索结果标题错乱、sitemap 域名不对。
@@ -508,7 +508,7 @@ git push（main）──> GitHub/Gitee 仓库
              CDN 节点（大陆或全球，按项目加速区域）
                         │
                         ▼
-             https://blog.zelaiysi.cn/
+             https://blog.zelaiysi.com/
 ```
 
 ### 10.2 关键配置
@@ -519,7 +519,7 @@ git push（main）──> GitHub/Gitee 仓库
 | 输出目录 | `public` |
 | 框架预设 | Hugo（EdgeOne 零配置识别） |
 | 加速区域 | 大陆节点（需 ICP 备案）或「全球（不含中国大陆）」（免备案） |
-| 自定义域名 | `blog.zelaiysi.cn`（CNAME 到平台目标地址） |
+| 自定义域名 | `blog.zelaiysi.com`（CNAME 到平台目标地址） |
 | HTTPS | 平台免费证书，开启强制 HTTPS |
 
 ### 10.3 两种路线
@@ -705,8 +705,8 @@ git remote -v
 git add -A; git commit -m "说明"; git push
 
 # 线上检查
-Invoke-WebRequest https://blog.zelaiysi.cn/ -UseBasicParsing | Select-Object StatusCode
-nslookup blog.zelaiysi.cn
+Invoke-WebRequest https://blog.zelaiysi.com/ -UseBasicParsing | Select-Object StatusCode
+nslookup blog.zelaiysi.com
 ```
 
 ## 附录 C：术语
@@ -728,7 +728,7 @@ nslookup blog.zelaiysi.cn
 | --- | --- |
 | `7a2ca44` | 初始化站点（归档首页、文章页、标签、RSS） |
 | `02eb3af` | 迁移到 `D:\personal-blog`，Hugo 随项目存放，补充推送说明 |
-| `4869f8b` | `baseURL` 设为 `https://blog.zelaiysi.cn/` |
+| `4869f8b` | `baseURL` 设为 `https://blog.zelaiysi.com/` |
 | `6ccbdfd` | 新增 `DEPLOY.md` |
 | `be59c0e` | 部署文档补充「不备案」路线 |
 | `0c867e5` | 修正文档重复标题 |
