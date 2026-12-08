@@ -2,10 +2,10 @@
 {{- if $pages -}}
   {{- range $pages.GroupByDate "2006" }}
   <section class="year-group" data-year="{{ .Key }}">
-    <h2 class="year-title">{{ .Key }}</h2>
+    <h2 class="year-title" role="button" tabindex="0" aria-expanded="true">{{ .Key }}</h2>
     <ul class="post-list">
       {{- range .Pages }}
-      <li class="post-item">
+      <li class="post-item" data-tags="{{ range .Params.tags }}{{ . | urlize }} {{ end }}">
         <time class="post-date" datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "01-02" }}</time>
         <a class="post-link" href="{{ .RelPermalink }}">{{ .Title }}</a>
         {{- with .Params.tags }}

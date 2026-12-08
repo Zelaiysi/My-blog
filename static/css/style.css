@@ -522,7 +522,7 @@ body {
 .post-body h4 {
   font-weight: 400;
 }
-/* ---------- 归档排序 ---------- */
+/* ---------- 归档排序 / 筛选 / 折叠 ---------- */
 .archive-head {
   display: flex;
   align-items: baseline;
@@ -558,4 +558,79 @@ body {
   .archive-head {
     align-items: center;
   }
+}
+/* 筛选工具栏 */
+.archive-toolbar {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px 18px;
+  margin: 18px 0 6px;
+  font-size: 0.88rem;
+  color: var(--text-muted);
+}
+
+.filter-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.filter-label select {
+  font: inherit;
+  font-size: 0.85rem;
+  color: var(--text);
+  background: var(--bg-soft);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 4px 8px;
+  cursor: pointer;
+}
+
+.filter-label select:focus-visible,
+.filter-check input:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.filter-check {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  cursor: pointer;
+}
+
+/* 年份折叠 */
+.year-title {
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  user-select: none;
+}
+
+.year-title::after {
+  content: "▾";
+  font-size: 0.8em;
+  color: var(--text-muted);
+  transition: transform 0.15s ease;
+}
+
+.year-group.is-collapsed .year-title::after {
+  transform: rotate(-90deg);
+}
+
+.year-group.is-collapsed .post-list {
+  display: none;
+}
+
+/* 筛选隐藏 */
+.post-item.is-hidden,
+.year-group.is-empty {
+  display: none;
+}
+
+.archive-empty {
+  color: var(--text-muted);
+  margin: 24px 0;
 }
