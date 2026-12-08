@@ -136,7 +136,13 @@
     title.click();
   });
 
-  // 初始化
+  // 初始化：给年份标题补上可折叠语义（仅在本页有 JS 时生效）
+  root.querySelectorAll('.year-title').forEach(function (title) {
+    title.setAttribute('role', 'button');
+    title.setAttribute('tabindex', '0');
+    title.setAttribute('aria-expanded', 'true');
+  });
+
   applyOrder(currentOrder());
   applyFilters();
 })();
