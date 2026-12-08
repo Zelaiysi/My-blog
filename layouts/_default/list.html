@@ -4,21 +4,24 @@
   <button class="sort-toggle" type="button" data-sort-toggle aria-pressed="false" hidden>时间 ↓ 倒序</button>
 </div>
 {{ with .Content }}<div class="intro-text">{{ . }}</div>{{ end }}
-<div class="archive-toolbar">
-  <label class="filter-label">标签
-    <select data-filter-tag>
-      <option value="">全部</option>
-      {{ range $name, $pages := site.Taxonomies.tags }}<option value="{{ $name | urlize }}">{{ $name }}</option>{{ end }}
-    </select>
-  </label>
-  <label class="filter-label">排除
-    <select data-exclude-tag>
-      <option value="">不排除</option>
-      {{ range $name, $pages := site.Taxonomies.tags }}<option value="{{ $name | urlize }}">{{ $name }}</option>{{ end }}
-    </select>
-  </label>
-  <label class="filter-check"><input type="checkbox" data-filter-tagged> 只看有标签</label>
-  <button class="sort-toggle" type="button" data-filter-reset hidden>清除筛选</button>
+
+<div class="archive-toolbar" data-archive-toolbar hidden>
+  <div class="filter-row">
+    <span class="filter-label">标签</span>
+    <div class="filter-chips" data-filter-tags>
+      {{ range $name, $pages := site.Taxonomies.tags }}<button type="button" class="chip" data-tag="{{ $name | urlize }}" aria-pressed="false">{{ $name }}<span class="chip-count">{{ len $pages }}</span></button>{{ end }}
+    </div>
+  </div>
+  <div class="filter-row filter-row-muted">
+    <span class="filter-label">排除</span>
+    <div class="filter-chips" data-exclude-tags>
+      {{ range $name, $pages := site.Taxonomies.tags }}<button type="button" class="chip chip-exclude" data-tag="{{ $name | urlize }}" aria-pressed="false">{{ $name }}</button>{{ end }}
+    </div>
+  </div>
+  <div class="filter-actions">
+    <button type="button" class="chip chip-plain" data-filter-tagged aria-pressed="false">只看有标签</button>
+    <button type="button" class="text-btn" data-filter-reset hidden>清除筛选</button>
+  </div>
 </div>
 <p class="archive-empty" data-archive-empty hidden>没有符合条件的文章。</p>
 <div class="archive" data-archive>

@@ -445,27 +445,28 @@ baseof.html
 
 ### 7.6 归档页交互（渐进增强）
 
-归档页 `/posts/` 提供以下交互，全部由 `static/js/archive-controls.js`（约 130 行原生 JS，无依赖）实现：
+归档页 `/posts/` 的交互由 `static/js/archive-controls.js`（约 180 行原生 JS，无依赖）实现：
 
 | 功能 | 行为 |
 | --- | --- |
-| 排序 | 点击标题右侧按钮，在「时间 ↓ 倒序」/「时间 ↑ 正序」间切换；按 `<time datetime>` 重排年份组与组内文章 |
-| 标签筛选 | 选择某标签后，只显示含该标签的文章 |
-| 排除标签 | 选择某标签后，隐藏含该标签的文章，可与筛选叠加 |
-| 只看有标签 | 勾选后只显示至少有一个标签的文章 |
-| 按年份折叠 | 点击年份标题（`h2`，带 `role="button"`）折叠/展开该年列表 |
+| 排序 | 标题右侧按钮切换「时间 ↓ 倒序」/「时间 ↑ 正序」，按 `<time datetime>` 重排年份组与组内文章 |
+| 标签筛选（多选） | 点击标签胶囊多选，显示**包含任一选中标签**的文章；再次点击取消 |
+| 排除标签（多选） | 点击排除区胶囊多选，隐藏**包含任一选中标签**的文章；与"标签筛选"可叠加 |
+| 只看有标签 | 切换按钮，只显示至少有一个标签的文章 |
+| 按年份折叠 | 点击年份标题折叠/展开该年列表 |
 | 清除筛选 | 有筛选条件时出现，一键恢复全部 |
 
 实现细节：
 
-- 文章项带 `data-tags`（urlize 后的标签，空格分隔），年份组带 `data-year`；
-- 排序选择写入 `localStorage` 的 `archive-order`，刷新后保持；筛选条件不持久化，避免困惑；
-- 支持 `?sort=asc` / `?sort=desc` URL 参数直接指定排序；
-- 有筛选时自动展开有结果的年份组；无匹配结果时显示空状态提示；
-- **渐进增强**：排序/筛选按钮默认 `hidden`，JS 正常执行后显示；禁用 JS 时按服务端默认倒序展示全部文章，功能不破损；
+- 模板：标签与排除均来自 `site.Taxonomies.tags`，渲染为带 `data-tag` 的胶囊按钮，并显示文章数；文章项带 `data-tags`（urlize 后的标签），年份组带 `data-year`；
+- 状态：两个标签集合（包含/排除）+ 一个布尔（只看有标签）；同一标签不能同时出现在包含与排除中，选中一侧会自动从另一侧移除；
+- 排序选择写入 `localStorage` 的 `archive-order`；筛选条件不持久化；
+- 支持 URL 参数：`?tags=hugo,建站`（包含）、`?exclude=随笔`（排除），可与 `?sort=asc` 组合，便于分享筛选结果；
+- 筛选时自动展开有结果的年份组；无匹配时显示空状态提示；
+- **渐进增强**：工具栏与排序按钮默认 `hidden`，JS 初始化后显示；禁用 JS 时按服务端默认倒序展示全部文章；
 - 脚本仅在 section 列表页加载，首页与标签页零 JS。
 
-**移除方式**：删除 `layouts/_default/list.html` 里的工具栏与 `data-archive` 容器、`layouts/partials/head.html` 里的脚本引用、`static/js/archive-controls.js`，并移除 `archive-list.html` 中的 `data-tags` 与年份标题的 `role`/`tabindex` 属性。
+**移除方式**：删除 `layouts/_default/list.html` 中的工具栏与 `data-archive` 容器、`layouts/partials/head.html` 中的脚本引用、`static/js/archive-controls.js`，并移除 `archive-list.html` 中的 `data-tags` 属性。
 ## 8. SEO 与元数据
 
 ### 8.1 `<title>` 与 description 回退链
