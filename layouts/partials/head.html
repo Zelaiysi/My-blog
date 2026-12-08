@@ -4,13 +4,13 @@
 <meta name="description" content="{{ if .IsPage }}{{ with .Description }}{{ . }}{{ else }}{{ .Summary | plainify | truncate 120 }}{{ end }}{{ else }}{{ with .Description }}{{ . }}{{ else }}{{ site.Params.description }}{{ end }}{{ end }}">
 {{ with site.Params.author }}<meta name="author" content="{{ . }}">{{ end }}
 <link rel="canonical" href="{{ .Permalink }}">
-<link rel="stylesheet" href="{{ "css/style.css" | relURL }}">
-<link rel="stylesheet" href="{{ "css/chroma-light.css" | relURL }}">
-<link rel="stylesheet" href="{{ "css/chroma-dark.css" | relURL }}" media="(prefers-color-scheme: dark)">
+{{ $cssStyle := os.ReadFile "static/css/style.css" }}<link rel="stylesheet" href="{{ "css/style.css" | relURL }}?v={{ $cssStyle | hash.FNV32a }}">
+{{ $cssLight := os.ReadFile "static/css/chroma-light.css" }}<link rel="stylesheet" href="{{ "css/chroma-light.css" | relURL }}?v={{ $cssLight | hash.FNV32a }}">
+{{ $cssDark := os.ReadFile "static/css/chroma-dark.css" }}<link rel="stylesheet" href="{{ "css/chroma-dark.css" | relURL }}?v={{ $cssDark | hash.FNV32a }}" media="(prefers-color-scheme: dark)">
 <link rel="preload" href="{{ "fonts/lxgw-wenkai.woff2" | relURL }}" as="font" type="font/woff2" crossorigin>
 <link rel="preconnect" href="https://cn-font.claude-code-best.win" crossorigin>
 <link rel="stylesheet" href="https://cn-font.claude-code-best.win/packages/jhlst/dist/%E4%BA%AC%E8%8F%AF%E8%80%81%E5%AE%8B%E4%BD%93v2_002/result.css" media="print" onload="this.media='all'">
-{{ if and .IsSection (eq .Section "posts") }}<script src="{{ "js/archive-controls.js" | relURL }}" defer></script>{{ end }}
+{{ if and .IsSection (eq .Section "posts") }}{{ $jsArchive := os.ReadFile "static/js/archive-controls.js" }}<script src="{{ "js/archive-controls.js" | relURL }}?v={{ $jsArchive | hash.FNV32a }}" defer></script>{{ end }}
 <link rel="icon" href="{{ "favicon.svg" | relURL }}" type="image/svg+xml">
 <link rel="alternate" type="application/rss+xml" href="{{ "index.xml" | relURL }}" title="{{ site.Title }}">
 {{ if .IsPage }}

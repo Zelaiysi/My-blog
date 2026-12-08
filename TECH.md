@@ -599,6 +599,7 @@ git push（main）──> GitHub/Gitee 仓库
 
 - push 后平台自动构建，通常 1–3 分钟上线；
 - HTML 一般即时生效；若平台配置过 CDN 缓存规则，改版后可能需要刷新缓存；
+- `head.html` 给 `style.css`、`chroma-*.css`、`archive-controls.js` 追加了内容哈希查询参数（`?v=<FNV32a>`），改样式/脚本后 URL 变化，浏览器与 CDN 会自动拉取新文件，无需手动清缓存；
 - 回滚：平台「构建部署」列表里重新部署历史成功版本，或本地 `git revert` 后 push；
 - 默认域名（`*.edgeone.app`）可用于上线前验收；页面 canonical 仍指向正式域名，属预期行为。
 
