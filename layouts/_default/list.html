@@ -1,5 +1,10 @@
 {{ define "main" }}
-<h1 class="page-title">{{ .Title }}</h1>
+<div class="archive-head">
+  <h1 class="page-title">{{ .Title }}</h1>
+  <button class="sort-toggle" type="button" data-sort-toggle aria-pressed="false" hidden>时间 ↓ 倒序</button>
+</div>
 {{ with .Content }}<div class="intro-text">{{ . }}</div>{{ end }}
-{{ partial "archive-list.html" .Pages }}
+<div class="archive" data-archive>
+  {{ partial "archive-list.html" .Pages }}
+</div>
 {{ end }}

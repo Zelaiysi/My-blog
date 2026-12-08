@@ -23,6 +23,7 @@
 | 上一篇/下一篇 | `.PrevInSection` / `.NextInSection` | 同上 |
 | 标签聚合 | Hugo taxonomies（只保留 tags） | `hugo.toml` `[taxonomies]` |
 | RSS | 内置输出格式 `HTML/RSS` | `hugo.toml` `[outputs]` |
+| 归档排序 | 极少量 JS 切换时间倒序/正序（localStorage 记忆） | `layouts/_default/list.html`、`static/js/archive-sort.js` |
 | 深浅色自动切换 | CSS 变量 + `prefers-color-scheme` | `static/css/style.css` |
 | 代码高亮 | Chroma class 模式 + 两套配色 | `hugo.toml` `[markup.highlight]`、`static/css/chroma-*.css` |
 | SEO | canonical / og / sitemap / robots | `layouts/partials/head.html`、Hugo 内置 |
@@ -32,7 +33,7 @@
 
 - **没有评论**：文章归档定位，动态功能会引入第三方依赖与隐私问题；
 - **没有站内搜索**：文章量小，浏览器 Ctrl+F 加标签页足够；
-- **没有 JavaScript**：页面零 JS，换取最快加载和最低维护成本（换主题色、目录跳转都是纯 CSS/HTML）；
+- **几乎零 JavaScript**：除归档页排序外不使用 JS（约 40 行渐进增强脚本，禁用 JS 时仍按默认倒序展示），换取最快加载和最低维护成本；
 - **不使用外部主题**：不引入 git submodule 和主题升级负担，样式完全自持；
 - **没有数据库/后台**：内容即文件，Git 即版本库。
 
@@ -118,6 +119,8 @@ D:\personal-blog\
 │   │   ├── style.css            # 全站样式（约 700 行，CSS 变量驱动）
 │   │   ├── chroma-light.css     # 代码高亮·浅色（Hugo gen 生成）
 │   │   └── chroma-dark.css      # 代码高亮·深色（外层包了 media 查询）
+│   ├── fonts/                   # 自托管字体（霞鹜文楷、思源宋体子集）
+│   ├── js/archive-sort.js       # 归档页排序（渐进增强，约 40 行）
 │   └── favicon.svg              # 站点图标
 ├── archetypes/default.md        # `hugo new` 的文章模板
 ├── .tools/hugo-bin/hugo.exe     # 本地 Hugo（.gitignore 忽略，不入库）
@@ -138,6 +141,7 @@ D:\personal-blog\
 | `content/posts/*.md` | 高 | 新增/修改文章 |
 | `content/_index.md` | 低 | 首页标题下的介绍文字 |
 | `static/css/style.css` | 中 | 全站视觉 |
+| `static/js/archive-sort.js` | 低 | 归档页正序/倒序切换 |
 | `layouts/**` | 低 | 页面结构 |
 | `preview.cmd` / `build.cmd` | 极低 | 本地命令入口 |
 | `.gitignore` | 极低 | 哪些文件不进仓库 |
@@ -439,6 +443,16 @@ baseof.html
 3. 全局搜索 `font-family`，调整正文字族与标题字族；
 4. 中文全量字体会拖慢首屏，务必子集化或使用分包 CDN。
 
+### 7.6 归档排序（渐进增强）
+
+归档页 `/posts/` 标题右侧有一个排序按钮，可在「时间 ↓ 倒序」与「时间 ↑ 正序」之间切换。
+
+- **实现**：`static/js/archive-sort.js`（约 40 行原生 JS，无依赖），按 `<time datetime>` 重排年份分组和组内文章；
+- **记忆**：选择写入 `localStorage` 的 `archive-order`，下次打开保持；
+- **URL 参数**：支持 `?sort=asc` / `?sort=desc` 直接指定，便于分享或调试；
+- **渐进增强**：按钮默认带 `hidden`，JS 正常执行后才显示；禁用 JS 时页面仍按服务端默认倒序展示，功能不受影响；
+- **作用范围**：只在 section 列表页（`/posts/`）加载脚本，首页与标签页不加载；
+- **移除方式**：删除 `layouts/_default/list.html` 中的按钮与 `data-archive` 容器、`layouts/partials/head.html` 中的脚本引用、`static/js/archive-sort.js` 即可回到零 JS。
 ## 8. SEO 与元数据
 
 ### 8.1 `<title>` 与 description 回退链
@@ -686,7 +700,7 @@ git add -A; git commit -m "新文章：标题"; git push
 | 决定 | 理由 | 代价 |
 | --- | --- | --- |
 | 自带布局而非外部主题 | 无 submodule、无升级冲突、样式可控 | 功能需自己加 |
-| 零 JavaScript | 加载极快、无隐私脚本、维护简单 | 无主题切换、无动态交互 |
+| 几乎零 JavaScript | 仅归档排序一段渐进增强脚本，无第三方依赖 | 无主题切换等交互，排序功能依赖 JS |
 | 无评论/搜索 | 归档定位，避免第三方依赖 | 读者互动与检索能力弱 |
 | `public/` 不入库 | 构建可重现，仓库干净 | 平台必须能构建（或手动上传） |
 | Hugo 单二进制 | 换机、CI 都简单 | 无法复用 npm 生态主题 |
@@ -711,6 +725,7 @@ git add -A; git commit -m "新文章：标题"; git push
 | `layouts/partials/{head,footer,archive-list}.html` | 局部模板 |
 | `static/css/style.css` | 全站样式 |
 | `static/css/chroma-{light,dark}.css` | 代码高亮配色 |
+| `static/js/archive-sort.js` | 归档排序（渐进增强） |
 | `static/favicon.svg` | 图标 |
 | `static/fonts/lxgw-wenkai.woff2` | 正文字体（霞鹜文楷，子集） |
 | `static/fonts/source-han-serif.woff2` | 兜底字体（思源宋体，子集） |

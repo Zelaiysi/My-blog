@@ -1,7 +1,7 @@
 {{- $pages := . -}}
 {{- if $pages -}}
   {{- range $pages.GroupByDate "2006" }}
-  <section class="year-group">
+  <section class="year-group" data-year="{{ .Key }}">
     <h2 class="year-title">{{ .Key }}</h2>
     <ul class="post-list">
       {{- range .Pages }}
