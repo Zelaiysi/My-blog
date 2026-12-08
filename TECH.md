@@ -405,6 +405,40 @@ baseof.html
 
 ---
 
+### 7.5 字体系统
+
+| 用途 | 字体 | 来源 | 文件 / 加载方式 | 体积 |
+| --- | --- | --- | --- | --- |
+| 正文 | 霞鹜文楷（LXGW WenKai） | 自托管 | `static/fonts/lxgw-wenkai.woff2` | 约 0.84 MB（常用字子集） |
+| 标题 / 站点名 | 京华老宋体（KingHwa_OldSong） | 中文网字计划 CDN | 远程 `result.css`，按 unicode-range 分包、`media="print"` 异步加载 | 按需下载分片 |
+| 缺字兜底 | 思源宋体（Source Han Serif CN） | 自托管 | `static/fonts/source-han-serif.woff2` | 约 1.34 MB |
+
+**加载策略**
+
+- 正文字体 `font-display: swap`，先显示系统字体再替换，不阻塞首屏；
+- 京华老宋体通过 `<link media="print" onload="this.media='all'">` 异步加载，不进入关键渲染路径；CDN 不可用时标题自动回退到霞鹜文楷；
+- 思源宋体只在霞鹜文楷缺字时才被浏览器下载（正文缺字兜底），绝大多数页面不会请求它；
+- `<head>` 中预加载了正文字体，并 `preconnect` 到字体 CDN。
+
+**子集化流程（换字或改字表时用）**
+
+1. 生成字符集：GB2312 常用字 + ASCII + 站内文案字符；
+2. 用 harfbuzz（npm 包 `subset-font`）子集化并转 woff2；
+3. 输出到 `static/fonts/*.woff2`，CSS 里的 `@font-face` 指向它。
+
+**授权说明**
+
+- 霞鹜文楷：SIL OFL 许可，可自由使用、修改、分发；
+- 思源宋体：SIL OFL 许可；
+- 京华老宋体：作者声明免费商用、可嵌入网页/软件，但不可修改字形、不可单独出售字体文件——本项目通过 CDN 引用，未修改分发字体文件。
+
+**换字体时改哪里**
+
+1. 替换 `static/fonts/` 下的 woff2（保持文件名或同步改 CSS）；
+2. 改 `static/css/style.css` 顶部 `@font-face` 的 `font-family`；
+3. 全局搜索 `font-family`，调整正文字族与标题字族；
+4. 中文全量字体会拖慢首屏，务必子集化或使用分包 CDN。
+
 ## 8. SEO 与元数据
 
 ### 8.1 `<title>` 与 description 回退链
@@ -678,6 +712,8 @@ git add -A; git commit -m "新文章：标题"; git push
 | `static/css/style.css` | 全站样式 |
 | `static/css/chroma-{light,dark}.css` | 代码高亮配色 |
 | `static/favicon.svg` | 图标 |
+| `static/fonts/lxgw-wenkai.woff2` | 正文字体（霞鹜文楷，子集） |
+| `static/fonts/source-han-serif.woff2` | 兜底字体（思源宋体，子集） |
 | `archetypes/default.md` | 新建文章骨架 |
 | `preview.cmd` / `build.cmd` | 命令脚本 |
 | `README.md` / `DEPLOY.md` / `TECH.md` | 文档 |

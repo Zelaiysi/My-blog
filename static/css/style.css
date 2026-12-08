@@ -23,6 +23,25 @@
   }
 }
 
+/* ---------- 字体 ---------- */
+/* 正文：霞鹜文楷（自托管，GB2312 常用字子集） */
+@font-face {
+  font-family: "LXGW WenKai";
+  src: url("/fonts/lxgw-wenkai.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* 兜底：思源宋体（自托管，缺字时按需下载） */
+@font-face {
+  font-family: "Source Han Serif CN";
+  src: url("/fonts/source-han-serif.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
 *,
 *::before,
 *::after {
@@ -37,8 +56,8 @@ body {
   margin: 0;
   background: var(--bg);
   color: var(--text);
-  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC",
-    "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif;
+  font-family: "LXGW WenKai", "Source Han Serif CN", "PingFang SC",
+    "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", serif;
   font-size: 17px;
   line-height: 1.75;
   text-rendering: optimizeLegibility;
@@ -65,7 +84,7 @@ body {
 }
 
 .site-title {
-  font-family: "Songti SC", "Noto Serif CJK SC", "Source Han Serif SC", Georgia, serif;
+  font-family: "KingHwa_OldSong", "LXGW WenKai", Georgia, serif;
   font-size: 1.3rem;
   font-weight: 700;
   color: var(--text);
@@ -101,7 +120,7 @@ body {
 
 .intro h1,
 .page-title {
-  font-family: "Songti SC", "Noto Serif CJK SC", "Source Han Serif SC", Georgia, serif;
+  font-family: "KingHwa_OldSong", "LXGW WenKai", Georgia, serif;
   font-size: clamp(1.8rem, 4vw, 2.3rem);
   line-height: 1.35;
   margin: 0 0 12px;
@@ -145,7 +164,7 @@ body {
 }
 
 .year-title {
-  font-family: "Songti SC", "Noto Serif CJK SC", "Source Han Serif SC", Georgia, serif;
+  font-family: "KingHwa_OldSong", "LXGW WenKai", Georgia, serif;
   font-size: 1.5rem;
   color: var(--text-muted);
   margin: 0 0 8px;
@@ -212,7 +231,7 @@ body {
 }
 
 .post-title {
-  font-family: "Songti SC", "Noto Serif CJK SC", "Source Han Serif SC", Georgia, serif;
+  font-family: "KingHwa_OldSong", "LXGW WenKai", Georgia, serif;
   font-size: clamp(1.7rem, 4vw, 2.1rem);
   line-height: 1.35;
   margin: 0 0 12px;
@@ -265,7 +284,7 @@ body {
 .post-body h2,
 .post-body h3,
 .post-body h4 {
-  font-family: "Songti SC", "Noto Serif CJK SC", "Source Han Serif SC", Georgia, serif;
+  font-family: "KingHwa_OldSong", "LXGW WenKai", Georgia, serif;
   line-height: 1.4;
   margin-top: 2em;
   margin-bottom: 0.6em;
@@ -490,4 +509,16 @@ body {
   .post-nav a {
     max-width: 100%;
   }
+}
+
+/* 浜崕鑰佸畫浣撳彧鏈変竴涓瓧閲嶏紝閬垮厤娴忚鍣ㄥ悎鎴愮矖浣?*/
+.site-title,
+.intro h1,
+.page-title,
+.year-title,
+.post-title,
+.post-body h2,
+.post-body h3,
+.post-body h4 {
+  font-weight: 400;
 }
